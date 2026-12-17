@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vartalaap</title>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<meta name="theme-color" content="#17212b">
+</head>
+<body data-theme="dark">
+
+<!-- LOGIN / SIGNUP -->
+<div id="auth">
+  <form id="authForm" class="card">
+    <h1>💬 Vartalaap</h1>
+    <p id="authTitle" class="muted">अपने अकाउंट में लॉगिन करें</p>
+    <input id="displayName" placeholder="आपका नाम" class="hidden" maxlength="30">
+    <input id="username" placeholder="username (a-z, 0-9, _)" autocomplete="username" maxlength="20">
+    <input id="password" type="password" placeholder="password (6+ अक्षर)" autocomplete="current-password">
+    <p id="authErr" class="err"></p>
+    <button id="authBtn" class="primary">लॉगिन</button>
+    <a id="authToggle" href="#">नया अकाउंट बनाएँ</a>
+  </form>
+</div>
+
+<!-- MAIN APP -->
+<div id="app" class="hidden">
+  <aside id="sidebar">
+    <header><b id="meName"></b><span class="muted" id="meUser"></span></header>
+
+    <section id="v-chats" class="view">
+      <button id="newGroupBtn" class="primary small">➕ नया ग्रुप</button>
+      <div id="groupBox" class="card hidden">
+        <input id="groupName" placeholder="ग्रुप का नाम" maxlength="40">
+        <div id="groupPick"></div>
+        <button id="groupCreate" class="primary small">ग्रुप बनाएँ</button>
+      </div>
+      <div id="chatList"></div>
+    </section>
+
+    <section id="v-friends" class="view hidden">
+      <input id="searchBox" placeholder="🔍 username से खोजें">
+      <div id="searchRes"></div>
+      <h4>Friend requests</h4>
+      <div id="reqList"></div>
+      <h4>मेरे दोस्त</h4>
+      <div id="friendList"></div>
+    </section>
+
+    <section id="v-settings" class="view hidden">
+      <h4>🎨 ऐप थीम</h4>
+      <div id="themePick" class="chips"></div>
+      <h4>🖼️ चैट बैकग्राउंड (सभी चैट)</h4>
+      <div id="bgPickDefault" class="chips"></div>
+      <h4>🔠 अक्षर का साइज़</h4>
+      <input type="range" id="fontSize" min="13" max="22" step="1">
+      <h4>⌨️ Enter दबाने पर भेजें</h4>
+      <label class="row"><input type="checkbox" id="enterSend"> चालू</label>
+      <h4>👤 अकाउंट</h4>
+      <button id="logoutBtn" class="danger">लॉगआउट</button>
+    </section>
+
+    <nav>
+      <button data-tab="chats" class="active">💬<small>चैट</small></button>
+      <button data-tab="friends">👥<small>दोस्त</small><i id="reqBadge" class="badge hidden"></i></button>
+      <button data-tab="settings">⚙️<small>सेटिंग</small></button>
+    </nav>
+  </aside>
+
+  <main id="chatPane">
+    <div id="emptyPane" class="muted center">कोई चैट चुनें 👈</div>
+    <div id="chatBox" class="hidden">
+      <header>
+        <button id="backBtn">←</button>
+        <b id="chatTitle"></b>
+        <button id="chatBgBtn" title="बैकग्राउंड">🎨</button>
+      </header>
+      <div id="bgSheet" class="card hidden">
+        <p class="muted">इस चैट का बैकग्राउंड</p>
+        <div id="bgPickChat" class="chips"></div>
+        <label class="row">अपना रंग: <input type="color" id="bgColor"></label>
+      </div>
+      <div id="msgs"></div>
+      <form id="sendForm">
+        <textarea id="msgInput" rows="1" placeholder="संदेश लिखें…"></textarea>
+        <button class="primary">➤</button>
+      </form>
+    </div>
+  </main>
+</div>
+
+<div id="toast" class="hidden"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
